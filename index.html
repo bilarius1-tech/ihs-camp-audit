@@ -85,12 +85,218 @@ table.cmp{border-collapse:collapse;width:100%;min-width:520px;font-size:14.5px}
 footer{background:#0e0e0f;color:#aaa;padding:28px 20px;font-size:13px;text-align:center}
 @media(max-width:760px){.cards,.dirs,.grid3,.mk-hero{grid-template-columns:1fr}.mk-bar{grid-template-columns:1fr 1fr}.plan{grid-template-columns:1fr}dl{grid-template-columns:1fr}.hero{padding:44px 16px 34px}.wrap{padding:0 16px}}
 @media print{nav{display:none}}
+@font-face{font-family:'Oswald';font-weight:500;font-display:swap;src:url(fonts/osw500.woff2) format('woff2')}
+@font-face{font-family:'Oswald';font-weight:700;font-display:swap;src:url(fonts/osw700.woff2) format('woff2')}
+.cx{--lime:#7CFC3A;--lime2:#6CC24A;--pur:#8E2C8E;--pur-d:#2a0a30;--ink:#07070a;--cut:clamp(36px,6vw,96px);
+ --f:'Oswald','Arial Narrow','Impact',sans-serif;color:#fff;position:relative;overflow:hidden;background:var(--ink);isolation:isolate}
+.cx *{box-sizing:border-box}
+.cx img{display:block;max-width:100%}
+.cx-wrap{max-width:1240px;margin:0 auto;padding:0 28px;position:relative}
+.cx a{text-decoration:none}
+.cx-lab{font:500 12px/1 var(--f);letter-spacing:.22em;text-transform:uppercase;color:#b9b9c4;display:flex;gap:14px;align-items:center}
+.cx-lab b{color:var(--lime);font-weight:500}
+.cx-lab i{display:block;width:46px;height:1px;background:#55555f}
+.cx-btn{display:inline-flex;align-items:center;gap:12px;font:700 clamp(16px,1.6vw,20px)/1 var(--f);letter-spacing:.06em;text-transform:uppercase;padding:20px 28px;border-radius:999px;transition:.2s;white-space:nowrap}
+.cx-btn.lime{background:var(--lime);color:#07070a;box-shadow:0 0 0 0 rgba(124,252,58,.5),0 14px 40px -10px rgba(124,252,58,.55)}
+.cx-btn.lime:hover{transform:translateY(-2px);box-shadow:0 0 0 6px rgba(124,252,58,.18),0 18px 44px -10px rgba(124,252,58,.7)}
+.cx-btn.ghost{color:#fff;border:2px solid rgba(255,255,255,.55)}
+.cx-btn.ghost:hover{border-color:var(--lime);color:var(--lime)}
+.cx-arr{width:44px;height:44px;border-radius:50%;background:var(--lime);color:#07070a;display:inline-grid;place-items:center;flex:none;transition:.2s}
+.cx-arr svg{width:20px;height:20px}
+.cx-btn .cx-arr{width:30px;height:30px;background:#07070a;color:var(--lime)}
+.cx-btn .cx-arr svg{width:16px;height:16px}
+
+/* ===== 1. HERO ===== */
+.cx-hero{padding-top:24px;min-height:860px;padding-bottom:var(--cut)}
+.cx-hero:before{content:"";position:absolute;inset:0;z-index:-2;
+ background:radial-gradient(60% 70% at 72% 45%,rgba(142,44,142,.75),rgba(42,10,48,.4) 45%,transparent 70%),
+ repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 46px),#07070a}
+.cx-ghost{position:absolute;right:-1vw;top:60px;z-index:-1;font:700 clamp(330px,50vw,780px)/.78 var(--f);letter-spacing:-.04em;
+ color:transparent;background:linear-gradient(180deg,rgba(176,70,176,.85),rgba(142,44,142,.12) 85%);-webkit-background-clip:text;background-clip:text;
+ -webkit-text-stroke:2px rgba(124,252,58,.45);user-select:none;pointer-events:none}
+.cx-top{position:relative;z-index:6;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.cx-logos{display:flex;align-items:center;gap:18px}
+.cx-logos .m{height:64px;width:auto}.cx-logos .h{height:46px;width:auto}
+.cx-hero-grid{position:relative;min-height:690px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:center}
+.cx-copy{position:relative;z-index:4;padding:40px 0 120px}
+.cx-kick{font:500 14px/1 var(--f);letter-spacing:.3em;text-transform:uppercase;color:var(--lime);margin-bottom:22px;display:flex;gap:12px;align-items:center}
+.cx-kick:before{content:"";width:38px;height:3px;background:var(--lime);display:block;transform:skewX(-30deg)}
+.cx-h{margin:0;font:700 clamp(52px,7vw,112px)/.9 var(--f);text-transform:uppercase;letter-spacing:-.012em;transform:skewX(-7deg);transform-origin:left bottom;text-wrap:balance}
+.cx-h em{font-style:normal;color:var(--lime);display:block;text-shadow:5px 5px 0 var(--pur)}
+.cx-sub{max-width:520px;font:400 clamp(16px,1.5vw,19px)/1.55 -apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#d6d6de;margin:26px 0 32px}
+.cx-btns{display:flex;flex-wrap:wrap;gap:14px}
+.cx-player{position:absolute;right:5%;bottom:30px;height:104%;z-index:3;display:flex;align-items:flex-end;pointer-events:none}
+.cx-player:before{content:"";position:absolute;left:-10%;right:-10%;bottom:6%;height:14%;background:radial-gradient(closest-side,rgba(124,252,58,.5),transparent);filter:blur(6px)}
+.cx-player img{height:100%;width:auto;position:relative;filter:drop-shadow(0 30px 40px rgba(0,0,0,.6)) drop-shadow(-14px 0 0 rgba(124,252,58,.0))}
+.cx-next{position:absolute;right:0;bottom:44px;z-index:6;width:min(330px,80%);background:#fff;color:#0b0b10;border-radius:26px;padding:20px 22px;display:flex;gap:16px;align-items:center;justify-content:space-between;box-shadow:0 24px 60px -18px rgba(0,0,0,.7)}
+.cx-next small{display:block;font:500 11px/1 var(--f);letter-spacing:.2em;text-transform:uppercase;color:#6b6b78;margin-bottom:8px}
+.cx-next b{display:block;font:700 26px/1 var(--f);text-transform:uppercase}
+.cx-next div span{display:block;font-size:14px;color:#44444f;margin-top:6px;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.cx-next .cx-arr{background:#07070a;color:var(--lime);width:50px;height:50px}
+.cx-strip{position:relative;z-index:5;background:var(--lime);color:#07070a;clip-path:polygon(0 clamp(14px,2vw,30px),100% 0,100% 100%,0 100%);margin-top:-30px;padding:clamp(50px,6vw,90px) 0 34px}
+.cx-strip .cx-wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.cx-st{padding:0 22px;border-left:2px solid rgba(7,7,10,.85)}
+.cx-st:first-child{border-left:0;padding-left:0}
+.cx-st b{display:block;font:700 clamp(46px,6.4vw,100px)/.9 var(--f);letter-spacing:-.02em}
+.cx-st span{display:block;margin-top:8px;font:500 12px/1.35 var(--f);letter-spacing:.16em;text-transform:uppercase;max-width:200px}
+
+/* ===== 2. TARIFFS ===== */
+.cx-tar{margin-top:calc(var(--cut) * -1);padding:calc(var(--cut) + 70px) 0 calc(var(--cut) + 60px);
+ background:radial-gradient(50% 40% at 85% 12%,rgba(142,44,142,.55),transparent 70%),#0d0612;
+ clip-path:polygon(0 var(--cut),100% 0,100% 100%,0 100%);z-index:2}
+.cx-tar-head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:30px;align-items:end;margin-bottom:46px}
+.cx-big{margin:12px 0 0;font:700 clamp(70px,13vw,210px)/.82 var(--f);text-transform:uppercase;letter-spacing:-.025em;transform:skewX(-7deg);transform-origin:left bottom}
+.cx-big .o{color:transparent;-webkit-text-stroke:2px var(--lime)}
+.cx-big .f{color:#fff}
+.cx-lead{color:#c9c9d3;font:400 17px/1.55 -apple-system,"Segoe UI",Roboto,Arial,sans-serif;max-width:430px;margin:34px 0 0}
+.cx-pic{position:relative;justify-self:end;width:min(430px,100%)}
+.cx-pic .ph{border-radius:26px;overflow:hidden;aspect-ratio:1/1.02;position:relative;box-shadow:0 30px 60px -24px #000}
+.cx-pic .ph img{width:100%;height:100%;object-fit:cover}
+.cx-pic .ph:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(42,10,48,.75))}
+.cx-pic:before{content:"";position:absolute;left:-22px;top:26px;bottom:-22px;width:46%;background:var(--pur);border-radius:22px;z-index:-1;transform:rotate(-3deg)}
+.cx-pic .card{position:absolute;left:-26px;bottom:-26px;background:#fff;color:#0b0b10;border-radius:22px;padding:16px 20px;font:700 22px/1.05 var(--f);text-transform:uppercase;box-shadow:0 20px 40px -14px #000}
+.cx-pic .card small{display:block;font:400 13px/1.35 -apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#55555f;text-transform:none;margin-top:6px}
+.cx-t{display:grid;grid-template-columns:minmax(220px,1.15fr) 1fr 1fr;position:relative;padding-top:26px}
+.cx-t>div{padding:16px 22px;border-bottom:1px solid rgba(255,255,255,.12);display:flex;align-items:center;font:400 16px/1.35 -apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#e6e6ee}
+.cx-t .th{border-bottom:2px solid rgba(255,255,255,.35);align-items:flex-end;padding:30px 22px 24px;flex-direction:column;align-items:flex-start;justify-content:flex-end}
+.cx-t .th .n{font:500 13px/1 var(--f);letter-spacing:.2em;text-transform:uppercase;color:#b9b9c4;margin-bottom:10px}
+.cx-t .th .p{font:700 clamp(40px,5vw,72px)/.95 var(--f);letter-spacing:-.01em}
+.cx-t .th .p small{font-size:.5em;color:#b9b9c4;margin-left:4px}
+.cx-t .th.hl{background:linear-gradient(180deg,rgba(124,252,58,.22),rgba(124,252,58,.07));border-radius:22px 22px 0 0;position:relative}
+.cx-t .th.hl .p{color:var(--lime)}
+.cx-badge{position:absolute;top:-16px;left:22px;background:var(--lime);color:#07070a;font:700 13px/1 var(--f);letter-spacing:.14em;text-transform:uppercase;padding:9px 14px;border-radius:999px;white-space:nowrap}
+.cx-t .hl{background:rgba(124,252,58,.07);border-left:2px solid var(--lime);border-right:2px solid var(--lime)}
+.cx-t .th.hl{border-top:2px solid var(--lime)}
+.cx-t .last.hl{border-bottom:2px solid var(--lime);border-radius:0 0 22px 22px}
+.cx-t .lbl{color:#fff}
+.cx-t .lbl small{display:block;color:#9a9aa8;font-size:13px;margin-top:3px}
+.cx-t .yes,.cx-t .no{justify-content:flex-start;gap:12px}
+.cx-t .yes:before{content:"";flex:none;width:26px;height:26px;border-radius:50%;background:var(--lime) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2307070a' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/16px no-repeat}
+.cx-t .no{color:#6d6d7b}
+.cx-t .no:before{content:"";flex:none;width:26px;height:2px;background:#4a4a56}
+.cx-t .yes em{font-style:normal;color:#c9c9d3;font-size:14px}
+.cx-t .cta{border-bottom:0;padding:26px 22px 4px}
+.cx-t .cta.hl{padding-bottom:28px}
+.cx-t .cta .cx-btn{padding:16px 22px;font-size:16px}
+.cx-note{margin:22px 0 0;color:#9a9aa8;font:400 13px/1.5 -apple-system,"Segoe UI",Roboto,Arial,sans-serif;max-width:760px}
+.cx-extra{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:36px}
+.cx-ex{background:#fff;color:#0b0b10;border-radius:22px;padding:20px 22px;display:flex;flex-direction:column;justify-content:space-between;min-height:132px}
+.cx-ex small{font:500 11px/1 var(--f);letter-spacing:.2em;text-transform:uppercase;color:#6b6b78}
+.cx-ex b{font:700 22px/1.05 var(--f);text-transform:uppercase;margin-top:8px;display:block}
+.cx-ex span{font:700 28px/1 var(--f);color:var(--pur);margin-top:12px}
+.cx-ex.dark{background:var(--pur);color:#fff}.cx-ex.dark small{color:#e7bbe7}.cx-ex.dark span{color:var(--lime)}
+.cx-tc{display:none}
+
+/* ===== 3. ANALYSIS ===== */
+.cx-an{margin-top:calc(var(--cut) * -1);padding:calc(var(--cut) + 70px) 0 90px;z-index:3;
+ background:radial-gradient(45% 45% at 18% 30%,rgba(142,44,142,.45),transparent 70%),#07070a;
+ clip-path:polygon(0 0,100% var(--cut),100% 100%,0 100%)}
+.cx-an-ghost{position:absolute;left:-2vw;top:calc(var(--cut) + 20px);font:700 clamp(150px,26vw,420px)/.8 var(--f);color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.1);z-index:-1;letter-spacing:-.03em;white-space:nowrap;pointer-events:none;user-select:none}
+.cx-an-top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:30px;align-items:center}
+.cx-an h3.cx-big{font-size:clamp(60px,10.2vw,160px)}
+.cx-steps{list-style:none;margin:34px 0 0;padding:0;display:grid;gap:0;counter-reset:s}
+.cx-steps li{counter-increment:s;display:grid;grid-template-columns:74px 1fr;gap:18px;align-items:start;padding:18px 0;border-top:1px solid rgba(255,255,255,.16)}
+.cx-steps li:last-child{border-bottom:1px solid rgba(255,255,255,.16)}
+.cx-steps li:before{content:"0" counter(s);font:700 44px/1 var(--f);color:var(--lime);letter-spacing:-.02em}
+.cx-steps b{display:block;font:700 22px/1.1 var(--f);text-transform:uppercase;letter-spacing:.02em}
+.cx-steps span{display:block;margin-top:6px;color:#bdbdc9;font:400 15px/1.5 -apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.cx-hero2{position:relative;display:flex;justify-content:center;align-items:flex-end;min-height:600px}
+.cx-hero2:before{content:"";position:absolute;right:4%;top:0;bottom:0;width:52%;background:linear-gradient(180deg,var(--lime),var(--lime2));transform:skewX(-8deg);border-radius:6px}
+.cx-hero2:after{content:"РАЗБОР";position:absolute;right:-6%;top:50%;transform:translateY(-50%) rotate(90deg);transform-origin:center;font:700 18px/1 var(--f);letter-spacing:.5em;color:rgba(255,255,255,.4)}
+.cx-hero2 img{position:relative;z-index:2;width:min(640px,112%);max-width:none;filter:drop-shadow(0 26px 30px rgba(0,0,0,.55));margin-bottom:-14px}
+.cx-tag{position:absolute;z-index:3;left:0;bottom:70px;background:#fff;color:#0b0b10;border-radius:22px;padding:14px 18px;font:700 18px/1.1 var(--f);text-transform:uppercase;box-shadow:0 20px 40px -14px #000}
+.cx-tag small{display:block;font:400 13px/1.35 -apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#55555f;text-transform:none;margin-top:4px}
+.cx-sec{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin:80px 0 26px}
+.cx-sec h4{margin:0;font:700 clamp(38px,5.6vw,84px)/.9 var(--f);text-transform:uppercase;letter-spacing:-.015em;transform:skewX(-7deg);transform-origin:left bottom}
+.cx-sec h4 em{font-style:normal;color:var(--lime)}
+.cx-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.cx-cd{position:relative;border-radius:26px;overflow:hidden;min-height:340px;display:flex;flex-direction:column;justify-content:flex-end;padding:24px;background:#222 center/cover no-repeat;isolation:isolate}
+.cx-cd:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(7,7,10,.1) 10%,rgba(7,7,10,.92) 88%),linear-gradient(135deg,rgba(142,44,142,.55),transparent 55%)}
+.cx-cd .no{position:absolute;left:22px;top:12px;font:700 84px/1 var(--f);color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.65);letter-spacing:-.02em}
+.cx-cd b{display:block;font:700 28px/1 var(--f);text-transform:uppercase;letter-spacing:.01em;max-width:80%}
+.cx-cd p{margin:10px 0 0;color:#dcdce6;font:400 14.5px/1.45 -apple-system,"Segoe UI",Roboto,Arial,sans-serif;max-width:88%;padding-right:52px}
+.cx-cd .cx-arr{position:absolute;right:20px;bottom:22px}
+.cx-cd:hover .cx-arr{transform:rotate(-45deg)}
+.cx-final{margin-top:44px;border-radius:30px;background:linear-gradient(120deg,var(--pur) 0,#4d1458 70%);padding:clamp(26px,4vw,50px);display:flex;gap:24px;flex-wrap:wrap;align-items:center;justify-content:space-between;position:relative;overflow:hidden}
+.cx-final:after{content:"";position:absolute;right:-60px;top:-20px;bottom:-20px;width:240px;background:rgba(124,252,58,.9);transform:skewX(-14deg);opacity:.12}
+.cx-final b{display:block;font:700 clamp(30px,4vw,56px)/.95 var(--f);text-transform:uppercase;letter-spacing:-.01em;max-width:620px}
+.cx-final p{margin:12px 0 0;color:#ecd2ec;max-width:560px;font:400 16px/1.5 -apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.cx-final .cx-btn{position:relative;z-index:2}
+
+/* intro */
+.cx-intro{padding-top:46px}
+.cx-intro .note2{background:#fff;border:1px solid #e4e1dc;border-left:4px solid #7CFC3A;border-radius:8px;padding:12px 16px;font-size:15px;color:#333;margin:0 0 20px}
+
+/* ===== tablet ===== */
+@media(max-width:1000px){
+ .cx-hero{min-height:0}
+ .cx-hero-grid{grid-template-columns:1fr;min-height:0}
+ .cx-copy{padding:36px 0 0}
+ .cx-h{font-size:clamp(50px,11.4vw,100px)}
+ .cx-player{position:relative;right:auto;bottom:auto;height:auto;justify-content:center;margin:-10px auto -20px;max-width:520px}
+ .cx-player img{height:min(560px,68vw);}
+ .cx-ghost{top:140px;right:-8vw;font-size:clamp(340px,70vw,640px)}
+ .cx-next{position:relative;right:auto;bottom:auto;margin:-60px 0 0 auto;z-index:6}
+ .cx-strip{margin-top:-10px;padding-top:70px}
+ .cx-strip .cx-wrap{grid-template-columns:repeat(2,1fr);row-gap:30px}
+ .cx-st:nth-child(3){border-left:0;padding-left:0}
+ .cx-tar-head,.cx-an-top{grid-template-columns:1fr}
+ .cx-pic{justify-self:start;margin-left:22px}
+ .cx-extra{grid-template-columns:repeat(3,1fr)}
+ .cx-cards{grid-template-columns:repeat(2,1fr)}
+ .cx-hero2{min-height:460px;margin-top:10px}
+}
+/* ===== phone ===== */
+@media(max-width:700px){
+ .cx-wrap{padding:0 18px}
+ .cx-logos .m{height:50px}.cx-logos .h{height:34px}
+ .cx-top .cx-lab span{display:none}
+ .cx-kick{font-size:12px;letter-spacing:.22em}
+ .cx-btn{padding:18px 22px;font-size:16px;width:100%;justify-content:space-between}
+ .cx-btns{flex-direction:column}
+ .cx-h{font-size:clamp(44px,14.4vw,70px);letter-spacing:-.015em}
+ .cx-h em{text-shadow:3px 3px 0 var(--pur)}
+ .cx-hero-grid{display:flex;flex-direction:column}
+ .cx-copy{display:contents}
+ .cx-kick{order:1;margin-top:34px}.cx-h{order:2}.cx-sub{order:3;margin:22px 0 0}
+ .cx-player{order:4;margin:6px auto 0;max-width:none}
+ .cx-player img{height:min(470px,122vw)}
+ .cx-btns{order:5;margin-top:-6px;position:relative;z-index:6}
+ .cx-ghost{top:300px;right:-18vw;font-size:104vw}
+ .cx-next{order:6;margin:22px 0 0 0;width:100%}
+ .cx-strip .cx-wrap{column-gap:0}
+ .cx-st{padding:0 14px}.cx-st:nth-child(odd){padding-left:0}
+ .cx-st b{font-size:56px}
+ .cx-t{display:none}
+ .cx-tc{display:grid;gap:22px;margin-top:10px}
+ .cx-tcard{position:relative;border-radius:26px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.03);padding:26px 22px 24px}
+ .cx-tcard.hl{border:2px solid var(--lime);background:linear-gradient(180deg,rgba(124,252,58,.16),rgba(124,252,58,.04));margin-top:10px}
+ .cx-tcard .n{font:500 13px/1 var(--f);letter-spacing:.2em;text-transform:uppercase;color:#b9b9c4}
+ .cx-tcard .p{font:700 64px/1 var(--f);margin:10px 0 18px;letter-spacing:-.01em}
+ .cx-tcard.hl .p{color:var(--lime)}
+ .cx-tcard .p small{font-size:.45em;color:#b9b9c4;margin-left:4px}
+ .cx-tcard ul{list-style:none;margin:0 0 22px;padding:0}
+ .cx-tcard li{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-top:1px solid rgba(255,255,255,.12);font:400 15px/1.35 -apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#e6e6ee}
+ .cx-tcard li.y:before{content:"";flex:none;width:24px;height:24px;border-radius:50%;background:var(--lime) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2307070a' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/15px no-repeat}
+ .cx-tcard li.x{color:#6d6d7b}.cx-tcard li.x:before{content:"";flex:none;width:24px;height:2px;margin-top:11px;background:#4a4a56}
+ .cx-extra{grid-template-columns:1fr 1fr;gap:10px}.cx-extra .cx-ex:last-child{grid-column:1/-1}
+ .cx-ex{min-height:116px;padding:16px}.cx-ex b{font-size:19px}
+ .cx-pic{margin-left:14px;width:calc(100% - 14px)}
+ .cx-pic .card{left:-14px}
+ .cx-hero2{min-height:400px}.cx-hero2:before{width:70%;right:2%}
+ .cx-tag{left:0;bottom:30px}
+ .cx-steps li{grid-template-columns:56px 1fr;gap:12px}.cx-steps li:before{font-size:36px}
+ .cx-sec{margin-top:60px;flex-direction:column;align-items:flex-start}
+ .cx-cards{grid-template-columns:1fr}
+ .cx-cd{min-height:300px}
+ .cx-final .cx-btn{width:100%}
+}
 </style></head><body>
 <header class="hero"><div class="wrap">
 <h1>Аудит сайта ihs-mhl.com/camp</h1>
 <p>Мы изучили ваш сайт глазами родителя, который выбирает сборы для ребёнка, и подготовили предложения: что мешает продажам и как сделать страницу понятнее, убедительнее и сильнее по имиджу.</p>
 <div class="chips"><span>Хоккейные сборы IHS MHL · Монстр хоккея</span><span>Дизайн · подача · SEO</span></div></div></header>
-<nav><div class="wrap"><a href="#scope">Что изучено</a><a href="#mA">Дизайн</a><a href="#mB">Продажность</a><a href="#mC">SEO</a><a href="#top">Главное</a><a href="#plan">План</a><a href="#ideas">Решения</a></div></nav>
+<nav><div class="wrap"><a href="#scope">Что изучено</a><a href="#mA">Дизайн</a><a href="#mB">Продажность</a><a href="#mC">SEO</a><a href="#top">Главное</a><a href="#plan">План</a><a href="#ideas">Решения</a><a href="#concept">Как выглядит</a></div></nav>
 <main><div class="wrap"><section id="scope"><h2>1. Что изучено</h2>
 <div class="grid3"><div class="stat"><b>18</b><span>страниц сайта мы изучили: /camp, главную и страницы смен в Москве и Казани подробно, остальные по заголовкам, структуре и ценам</span></div>
 <div class="stat"><b>36</b><span>адресов в sitemap.xml</span></div>
@@ -142,5 +348,61 @@ footer{background:#0e0e0f;color:#aaa;padding:28px 20px;font-size:13px;text-align
 <div class="idea"><h3>7.5. Первый экран /camp: набросок</h3>
 <div class="mock"><div class="mk-top">IHS MHL · Монстр</div><div class="mk-hero"><div class="mk-vid">видео детей на льду, без звука</div><div class="mk-txt"><h5>Лето 2027. Сборы, после которых ребёнок играет иначе</h5><p>Тренеры с опытом Академии «Авангард» и МХЛ, видеоразбор смен, живая среда команды.</p><span class="btn">Бесплатный разбор видео</span> <span class="btn ghost">Смотреть смены</span></div></div><div class="mk-bar"><span>10 лет</span><span>Чемпион МХЛ, главный тренер</span><span>Москва · Казань</span><span>Видеоразбор каждой смены</span></div></div>
 </div>
-</section></div></main>
+</section><section id="concept" class="cx-intro"><h2>8. Как это может выглядеть</h2>
+<p class="note2"><b>Концепт:</b> направление стиля, тексты и фото будут уточнены.</p>
+<p class="lead">Три живых блока будущей страницы /camp в цветах «Монстра хоккея». Цифры, состав тарифов и фотографии взяты с вашего сайта; метка «Выбор большинства» условная, подтвердим по вашей статистике.</p></section></div>
+<div class="cx-all">
+<section class="cx cx-hero" id="cx1">
+ <div class="cx-ghost" aria-hidden="true">10</div>
+ <div class="cx-wrap">
+  <div class="cx-top"><div class="cx-logos"><img class="m" src="img/monster.webp" alt="Монстр хоккея"><img class="h" src="img/ihs.webp" alt="IHS MHL Mushnikov Camp"></div><div class="cx-lab"><b>01 / 03</b><i></i><span>Первый экран</span></div></div>
+  <div class="cx-hero-grid">
+   <div class="cx-copy">
+    <div class="cx-kick">Сборы 2027 · Москва · Казань</div>
+    <p class="cx-h" role="heading" aria-level="3">Хоккейные сборы, после которых <em>виден рост</em></p>
+    <p class="cx-sub">Два льда в день, видеоразбор игры и тренеры с опытом Академии «Авангард» и МХЛ. Для детей, которые уже играют и хотят большего.</p>
+    <div class="cx-btns"><a class="cx-btn lime" href="#cx3">Бесплатный разбор игры<span class="cx-arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="cx-btn ghost" href="#cx2">Смены и цены</a></div>
+   </div>
+   <div class="cx-player"><img src="img/hero-skater.webp" alt="Юный хоккеист в движении"></div>
+   <div class="cx-next"><div><small>Ближайшая смена</small><b>Казань · январь 2027</b><span>3 – 8 января</span></div><span class="cx-arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+  </div>
+ </div>
+ <div class="cx-strip"><div class="cx-wrap"><div class="cx-st"><b>10</b><span>лет с детьми</span></div><div class="cx-st"><b>5</b><span>программ развития</span></div><div class="cx-st"><b>2</b><span>льда каждый день</span></div><div class="cx-st"><b>25/5</b><span>участников и специалистов в группе</span></div></div></div>
+</section>
+
+<section class="cx cx-tar" id="cx2">
+ <div class="cx-wrap">
+  <div class="cx-tar-head">
+   <div><div class="cx-lab"><b>02 / 03</b><i></i><span>Тарифы</span></div>
+    <p class="cx-big" role="heading" aria-level="3"><span class="f">Выбери</span><br><span class="o">формат</span></p>
+    <p class="cx-lead">Два тарифа, одна таблица: сразу видно, что входит в каждый. Пример данных: Казань, лето 2027.</p></div>
+   <div class="cx-pic"><div class="ph"><img src="img/kid-joy.webp" alt="Юный хоккеист на льду" loading="lazy"></div><div class="card">Аванс 20 000 ₽<small>остаток оплачивается за 3 дня</small></div></div>
+  </div>
+  <div class="cx-t" role="table" aria-label="Сравнение тарифов"><div class="th"></div><div class="th"><span class="n">Тариф 01</span><span class="p">82 000<small>₽</small></span><span class="n" style="margin:10px 0 0">Дневное пребывание</span></div><div class="th hl"><span class="cx-badge">Выбор большинства</span><span class="n">Тариф 02</span><span class="p">147 800<small>₽</small></span><span class="n" style="margin:10px 0 0;color:#fff">Всё включено</span></div><div class="lbl">2 ледовые тренировки каждый день</div><div class="yes"></div><div class="hl yes"></div><div class="lbl">Занятие на «земле»</div><div class="yes"></div><div class="hl yes"></div><div class="lbl">Видеоразбор по амплуа и хоккейный урок</div><div class="yes"></div><div class="hl yes"></div><div class="lbl">Съёмка тренировок и видеоанализ</div><div class="yes"></div><div class="hl yes"></div><div class="lbl">Питание</div><div class="yes"><span>обед</span></div><div class="hl yes"><span>3 раза в день</span></div><div class="lbl">Проживание в гостинице</div><div class="no"></div><div class="hl yes"><span>«Стандарт», 2–3-местный номер</span></div><div class="lbl">Трансфер гостиница — ледовый дворец</div><div class="no"></div><div class="hl yes"></div><div class="lbl">Тренировочный свитер и комплект ОФП</div><div class="yes"></div><div class="hl yes"></div><div class="lbl">Сертификат участника и браслет</div><div class="yes"></div><div class="hl yes"></div><div class="lbl">Хранение формы и помощь в переодевании</div><div class="yes"></div><div class="hl yes"></div><div class="lbl">Фотосессия</div><div class="yes"></div><div class="hl yes"></div><div class="cta"></div><div class="cta"><a class="cx-btn ghost" href="#cx3">Оставить заявку</a></div><div class="cta hl last"><a class="cx-btn lime" href="#cx3">Оставить заявку<span class="cx-arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div></div>
+  <div class="cx-tc"><div class="cx-tcard"><div class="n">Тариф 01 · Дневное пребывание</div><div class="p">82 000<small>₽</small></div><ul><li class="y">2 ледовые тренировки каждый день</li><li class="y">Занятие на «земле»</li><li class="y">Видеоразбор по амплуа и хоккейный урок</li><li class="y">Съёмка тренировок и видеоанализ</li><li class="y">Питание — обед</li><li class="x">Проживание в гостинице</li><li class="x">Трансфер гостиница — ледовый дворец</li><li class="y">Тренировочный свитер и комплект ОФП</li><li class="y">Сертификат участника и браслет</li><li class="y">Хранение формы и помощь в переодевании</li><li class="y">Фотосессия</li></ul><a class="cx-btn ghost" href="#cx3">Оставить заявку</a></div><div class="cx-tcard hl"><span class="cx-badge">Выбор большинства</span><div class="n">Тариф 02 · Всё включено</div><div class="p">147 800<small>₽</small></div><ul><li class="y">2 ледовые тренировки каждый день</li><li class="y">Занятие на «земле»</li><li class="y">Видеоразбор по амплуа и хоккейный урок</li><li class="y">Съёмка тренировок и видеоанализ</li><li class="y">Питание — 3 раза в день</li><li class="y">Проживание в гостинице — «Стандарт», 2–3-местный номер</li><li class="y">Трансфер гостиница — ледовый дворец</li><li class="y">Тренировочный свитер и комплект ОФП</li><li class="y">Сертификат участника и браслет</li><li class="y">Хранение формы и помощь в переодевании</li><li class="y">Фотосессия</li></ul><a class="cx-btn lime" href="#cx3">Оставить заявку<span class="cx-arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div></div>
+  <p class="cx-note">Цены и состав тарифов взяты со страницы «Казань, лето 2027». Тренировочный свитер и комплект ОФП дешевле, если у семьи уже есть своя форма (−2 000 ₽ и −1 500 ₽). Метка «Выбор большинства» условная.</p>
+  <div class="cx-extra">
+   <div class="cx-ex dark"><small>Дополнительно</small><b>Кепка со знаком сборов</b><span>2 000 ₽</span></div>
+   <div class="cx-ex"><small>Дополнительно</small><b>Коврик для переодевания</b><span>2 500 ₽</span></div>
+   <div class="cx-ex"><small>Дополнительно</small><b>Чехол на клюшку</b><span>3 000 ₽</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="cx cx-an" id="cx3">
+ <div class="cx-an-ghost" aria-hidden="true">РАЗБОР</div>
+ <div class="cx-wrap">
+  <div class="cx-an-top">
+   <div><div class="cx-lab"><b>03 / 03</b><i></i><span>Бесплатный разбор</span></div>
+    <p class="cx-big" role="heading" aria-level="3"><span class="f">Покажем,</span><br><span class="o">куда расти</span></p>
+    <ol class="cx-steps"><li><div><b>Присылаете видео</b><span>Любой фрагмент игры или тренировки, который у вас есть.</span></div></li><li><div><b>Разбор тренера</b><span>Тренер оценивает игру по шести блокам и записывает выводы.</span></div></li><li><div><b>Созвон: тренер, родитель, ребёнок</b><span>Разбираем игру вместе: что получается, что можно усилить.</span></div></li><li><div><b>План развития</b><span>Программа и смена, которые подходят именно вашему хоккеисту.</span></div></li></ol></div>
+   <div class="cx-hero2"><img src="img/skater2.webp" alt="Хоккеист на льду" loading="lazy"><div class="cx-tag">Бесплатно<small>при записи на сборы</small></div></div>
+  </div>
+  <div class="cx-sec"><h4>6 блоков <em>оценки</em></h4></div>
+  <div class="cx-cards"><a class="cx-cd" href="#cx3" style="background-image:url(img/c1.webp)"><span class="no">01</span><b>Сканирование площадки</b><p>Смотрит ли игрок по сторонам до приёма шайбы и видит ли партнёров и соперников заранее.</p><span class="cx-arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="cx-cd" href="#cx3" style="background-image:url(img/c2.webp)"><span class="no">02</span><b>Игра без шайбы</b><p>Открывается ли в свободные зоны, как выбирает позицию и перекрывает линии передач.</p><span class="cx-arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="cx-cd" href="#cx3" style="background-image:url(img/c3.webp)"><span class="no">03</span><b>Принятие решений</b><p>Тайминг и выбор: не передерживает ли шайбу, нет ли лишних движений на входе в зону.</p><span class="cx-arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="cx-cd" href="#cx3" style="background-image:url(img/c4.webp)"><span class="no">04</span><b>Работа ног и баланс</b><p>Как входит в контакт, насколько низко садится при смене направления, не теряет ли скорость на виражах.</p><span class="cx-arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="cx-cd" href="#cx3" style="background-image:url(img/c5.webp)"><span class="no">05</span><b>Игровые привычки</b><p>Как тормозит, как держит клюшку, доводит ли эпизод до конца и возвращается ли в оборону.</p><span class="cx-arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="cx-cd" href="#cx3" style="background-image:url(img/c6.webp)"><span class="no">06</span><b>Биомеханика</b><p>Подвижность голеностопа, таза и плеч, устойчивость корпуса при торможении и борьбе.</p><span class="cx-arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
+  <div class="cx-final"><div><b>Пришлите видео. Мы покажем, где ваш хоккеист может вырасти</b><p>Для части семей проводим видеосозвон: тренер, родитель и ребёнок вместе разбирают игру.</p></div><a class="cx-btn lime" href="#cx3">Бесплатный разбор игры<span class="cx-arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
+ </div>
+</section>
+</div>
+</main>
 <footer>Аудит сайта ihs-mhl.com/camp</footer></body></html>
